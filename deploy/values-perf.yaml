@@ -1,7 +1,7 @@
 # perf environment (namespace tripforge-customer).
 image:
   repository: __ECR_REGISTRY__/tripforge/customer
-  tag: 0.1.0-3e6349c
+  tag: 0.1.0-6a6cfea
 replicas: 2
 resources:
   requests:
