@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: customer
+  data:
+    mongodb:
+      # DocumentDB: URI without credentials (tls=true&retryWrites=false in perf), credentials from secrets.
+      uri: ${MONGO_URI:mongodb://localhost:27017/?retryWrites=false}
+      database: customer
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful
+
+tripforge:
+  mongo:
+    username: ${MONGO_USERNAME:}
+    password: ${MONGO_PASSWORD:}
+    tls-ca-file: ${MONGO_TLS_CA_FILE:}
+
+customer:
+  seed:
+    enabled: true
+    # Profiles loaded on first start when the collection is empty (perf sets the spec's 200,000).
+    count: 1000
+    batch-size: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    git:
+      mode: simple
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
